@@ -1,0 +1,14 @@
+{% extends 'employe/base.html'%} 
+
+{% block content %}
+<form action="" method="POST" class="space-y-4 flex flex-col items-center">
+    <!-- Token CSRF : permet de protéger le formulaire contre les attaques CSRF -->
+   <span>Etes vous sûr de vouloir supprimer {{emp.nom}}</span>
+    {% csrf_token %}
+   
+
+    <button class=" btn btn-error" type="submit">Oui! Supprimer</button>
+     <a href="{% url 'list_employees' %}" class="btn btn-secondary w-full mb-4">Annuler</a>
+
+</form>
+{% endblock %}

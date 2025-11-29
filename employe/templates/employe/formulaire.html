@@ -1,0 +1,13 @@
+{% extends 'employe/base.html'%} 
+
+{% block content %}
+<form action="" method="POST" class="space-y-4">
+    <!-- Token CSRF : permet de protéger le formulaire contre les attaques CSRF -->
+    {% csrf_token %}
+    <!-- form.as_p permet d'afficher le formulaire avec des balises <p> pour chaque champ -->
+    {{form.as_p}}
+
+    <button class=" btn btn-primary" type="submit">Enregistrer</button>
+
+</form>
+{% endblock %}
